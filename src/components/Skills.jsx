@@ -1,6 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import {
+  Smartphone,
+  Sliders,
+  Layers,
+  Network,
+  Server,
+  Code2,
+  Database,
+  Wrench,
+  Rocket,
+  Cpu,
+  ShieldCheck,
+  Bot,
+} from 'lucide-react';
 
 const Skills = () => {
   const { ref, inView } = useInView({
@@ -11,53 +25,63 @@ const Skills = () => {
   const skillCategories = [
     {
       category: 'Mobile Development',
-      skills: ['Flutter', 'Dart', 'Mobile UI/UX', 'Custom Widgets'],
-      icon: '📱',
+      skills: ['Flutter', 'Dart', 'Android', 'iOS', 'Cross-platform Mobile Development', 'Mobile UI/UX', 'Custom Widgets'],
+      icon: Smartphone,
+    },
+    {
+      category: 'Native Platform Configuration',
+      skills: ['Android Gradle', 'compile/min SDK', 'Package Configuration', 'AndroidManifest.xml', 'Android Permissions', 'Java Source Configuration', 'iOS Runner', 'Info.plist', 'Android Signing', 'iOS Provisioning Profiles'],
+      icon: Sliders,
     },
     {
       category: 'State Management Tools',
       skills: ['BLoC Pattern (Primary)', 'Redux', 'Provider', 'Riverpod', 'GetX'],
-      icon: '🏗️',
+      icon: Layers,
     },
     {
       category: 'Architectures',
-      skills: ['Clean Architecture', 'MVVM', 'MVC', 'MVP'],
-      icon: '🏛️',
+      skills: ['Clean Architecture', 'MVVM', 'MVC', 'MVP', 'Dependency Injection', 'Design Patterns'],
+      icon: Network,
     },
     {
       category: 'Backend & APIs',
-      skills: ['FastAPI', 'Node.js (In Progress — Beginner to Advance course, Udemy)', 'Express.js (In Progress)', 'REST API Integration', 'Payment Gateway Integration', 'Google Maps Integration', 'JSON File Handling'],
-      icon: '🔌',
+      skills: ['FastAPI', 'Supabase', 'Node.js (In Progress — Beginner to Advance course, Udemy)', 'Express.js (In Progress)', 'REST API Integration', 'Dio', 'JSON Parsing', 'API Authentication', 'Error Handling', 'WebSockets', 'FCM Push Notifications', 'Firebase Analytics', 'Easebuzz', 'Payment Gateway Integration', 'Google Maps Integration', 'JSON File Handling'],
+      icon: Server,
     },
     {
       category: 'Programming & Testing',
-      skills: ['Java (Core)', 'Unit Tests', 'Navigation & Routing', 'Third-party Packages'],
-      icon: '⚙️',
+      skills: ['Java (Core)', 'Unit Tests', 'Widget & Integration Testing', 'Debugging', 'Root-Cause Analysis', 'Flutter DevTools', 'Performance Optimization', 'Navigation & Routing', 'Third-party Packages'],
+      icon: Code2,
     },
     {
       category: 'Database & Storage',
-      skills: ['MySQL', 'Hive', 'SQLite', 'Shared Preferences', 'Local Storage'],
-      icon: '💾',
+      skills: ['MySQL', 'Hive', 'SQLite', 'Cloud Firestore', 'Offline-first', 'Data Synchronization', 'Shared Preferences', 'Local Storage'],
+      icon: Database,
     },
     {
       category: 'Tools & Platforms',
       skills: ['Xcode', 'Firebase', 'Android Studio', 'VS Code', 'Git & GitHub', 'Postman'],
-      icon: '🛠️',
+      icon: Wrench,
     },
     {
       category: 'Deployment & Release',
-      skills: ['Google Play Store Release', 'Apple App Store Connect', 'Production Builds', 'Publishing Production Apps'],
-      icon: '🚀',
+      skills: ['Google Play Store Release', 'Apple App Store Connect', 'GitHub Actions', 'Fastlane', 'CI/CD', 'Production Builds', 'Publishing Production Apps'],
+      icon: Rocket,
     },
     {
       category: 'Core CS & Fundamentals',
-      skills: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'System Design Fundamentals'],
-      icon: '🧠',
+      skills: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'SOLID Principles', 'System Design Fundamentals'],
+      icon: Cpu,
     },
     {
       category: 'Security & Auth',
-      skills: ['Token Handling', 'Session Persistence', 'flutter_secure_storage', 'Role-Based Access Control'],
-      icon: '🔒',
+      skills: ['Token Handling', 'Session Persistence', 'Firebase Auth', 'flutter_secure_storage', 'Role-Based Access Control', 'Microsoft Intune MAM'],
+      icon: ShieldCheck,
+    },
+    {
+      category: 'AI Tools',
+      skills: ['Claude', 'Cursor', 'Antigravity (AI-assisted Development)'],
+      icon: Bot,
     },
   ];
 
@@ -89,8 +113,8 @@ const Skills = () => {
   const SkillTag = ({ name }) => (
     <motion.span
       variants={tagVariants}
-      whileHover={{ scale: 1.05 }}
-      className="inline-block px-3 py-1.5 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/50 rounded-full text-sm font-medium text-cyan-300 hover:border-cyan-400 hover:from-cyan-500/30 hover:to-purple-500/30 transition-all cursor-default"
+      whileHover={{ scale: 1.04 }}
+      className="inline-block px-3 py-1.5 bg-[#070B14] border border-slate-800 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:border-sky-500/50 hover:text-sky-300 transition-all cursor-default"
     >
       {name}
     </motion.span>
@@ -99,7 +123,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-800 to-slate-900"
+      className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -110,11 +134,11 @@ const Skills = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">Technical Skills</span>
+          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white tracking-tight">
+            Technical <span className="text-sky-400">Skills</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            A comprehensive overview of my technical expertise and proficiency levels
+            A comprehensive overview of my technical expertise and engineering stack
           </p>
         </motion.div>
 
@@ -126,46 +150,44 @@ const Skills = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className="group relative bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6 hover:border-cyan-500/50 transition-all duration-300"
-            >
-              {/* Gradient Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/5 group-hover:to-purple-500/5 rounded-xl transition-all duration-300" />
+          {skillCategories.map((category, index) => {
+            const IconComponent = category.icon;
+            return (
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                whileHover={{ y: -4 }}
+                className="group relative bg-[#0D1322]/80 backdrop-blur-md border border-slate-800/80 rounded-xl p-6 hover:border-sky-500/40 transition-all duration-300"
+              >
+                {/* Content */}
+                <div className="relative">
+                  {/* Icon & Title */}
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="p-2.5 bg-sky-500/10 border border-sky-500/20 rounded-lg text-sky-400">
+                      <IconComponent size={20} />
+                    </div>
+                    <h3 className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors">
+                      {category.category}
+                    </h3>
+                  </div>
 
-              {/* Content */}
-              <div className="relative">
-                {/* Icon & Title */}
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="text-3xl">{category.icon}</span>
-                  <h3 className="text-lg font-bold group-hover:text-cyan-400 transition-colors">
-                    {category.category}
-                  </h3>
+                  {/* Skills */}
+                  <motion.div
+                    variants={{
+                      hidden: { opacity: 0 },
+                      visible: { opacity: 1, transition: { staggerChildren: 0.05, delayChildren: 0.1 } }
+                    }}
+                    className="flex flex-wrap gap-2"
+                  >
+                    {category.skills.map((skill) => (
+                      <SkillTag key={skill} name={skill} />
+                    ))}
+                  </motion.div>
                 </div>
-
-                {/* Skills */}
-                <motion.div
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } }
-                  }}
-                  className="flex flex-wrap gap-2"
-                >
-                  {category.skills.map((skill) => (
-                    <SkillTag key={skill} name={skill} />
-                  ))}
-                </motion.div>
-              </div>
-
-              {/* Hover Glow */}
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/10 group-hover:to-purple-500/10 pointer-events-none transition-all duration-300" />
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </motion.div>
-
       </div>
     </section>
   );

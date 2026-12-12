@@ -5,7 +5,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-900 border-t border-slate-700/50 py-8 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#070B14] border-t border-slate-800/80 py-10 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -14,16 +14,16 @@ const Footer = () => {
           className="text-center"
         >
           {/* Logo */}
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-sm">
+          <div className="flex items-center justify-center gap-2.5 mb-4">
+            <div className="w-8 h-8 bg-gradient-to-br from-sky-400 to-blue-600 rounded-lg flex items-center justify-center font-bold text-sm text-white">
               RK
             </div>
-            <span className="text-lg font-bold gradient-text">Mobile Application Developer</span>
+            <span className="text-lg font-bold text-white">Mobile Application Developer</span>
           </div>
 
           {/* Description */}
           <p className="text-slate-400 text-sm mb-6 max-w-md mx-auto">
-            Building beautiful mobile applications with Flutter. Let's create something amazing together.
+            Building production-ready mobile applications with Flutter. Let's create something amazing together.
           </p>
 
           {/* Links */}
@@ -32,8 +32,8 @@ const Footer = () => {
               <motion.a
                 key={link}
                 href={`#${link.toLowerCase()}`}
-                whileHover={{ color: '#06b6d4' }}
-                className="text-slate-400 hover:text-cyan-400 transition-colors"
+                whileHover={{ color: '#38bdf8' }}
+                className="text-slate-400 hover:text-sky-400 transition-colors"
               >
                 {link}
               </motion.a>
@@ -41,7 +41,7 @@ const Footer = () => {
           </div>
 
           {/* Divider */}
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-6" />
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent mb-6" />
 
           {/* Copyright */}
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
@@ -49,7 +49,7 @@ const Footer = () => {
               © {currentYear} Rehan Khan. All rights reserved.
             </p>
             <p>
-              Designed & Built with <span className="text-cyan-400">💙</span> by Rehan Khan
+              Built by Rehan Khan
             </p>
           </div>
         </motion.div>

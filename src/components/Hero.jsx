@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, X, Download } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Instagram, Facebook, Mail, X, Download, Sparkles } from 'lucide-react';
 
 const Hero = () => {
   const [showCvModal, setShowCvModal] = useState(false);
@@ -39,20 +39,12 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 animate-gradient-x"
+      className="min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-transparent"
     >
-      {/* Animated background elements */}
+      {/* Subtle Flutter Blue Ambient Glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-20 right-20 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-          className="absolute bottom-20 left-20 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"
-        />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[560px] h-[300px] bg-sky-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-blue-600/10 rounded-full blur-[100px]" />
       </div>
 
       <motion.div
@@ -63,7 +55,8 @@ const Hero = () => {
       >
         {/* Greeting */}
         <motion.div variants={itemVariants} className="mb-6">
-          <span className="inline-block px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-cyan-400 text-sm font-semibold">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#0D1322]/90 border border-slate-800 rounded-full text-sky-400 text-sm font-medium">
+            <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
             Welcome to my portfolio
           </span>
         </motion.div>
@@ -71,12 +64,12 @@ const Hero = () => {
         {/* Main Heading */}
         <motion.h1
           variants={itemVariants}
-          className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 leading-tight flex flex-col items-center gap-4"
+          className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight flex flex-col items-center gap-4 tracking-tight"
         >
-          <span className="gradient-text text-5xl sm:text-6xl lg:text-7xl">
-            I'm Rehan Khan, a Mobile Application Developer
+          <span className="text-white">
+            I'm <span className="gradient-text">Rehan Khan</span>, a Mobile Application Developer
           </span>
-          <span className="inline-block px-4 py-1.5 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 rounded-full text-cyan-400 text-lg sm:text-xl font-semibold backdrop-blur-sm">
+          <span className="inline-block px-4 py-1.5 bg-sky-500/10 border border-sky-500/30 rounded-full text-sky-400 text-base sm:text-lg font-semibold backdrop-blur-sm">
             Flutter Specialist
           </span>
         </motion.h1>
@@ -84,7 +77,7 @@ const Hero = () => {
         {/* Subheading */}
         <motion.p
           variants={itemVariants}
-          className="text-xl sm:text-2xl text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed"
+          className="text-lg sm:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed"
         >
           Building production-ready mobile applications with offline-first architecture, clean code, and scalable solutions.
         </motion.p>
@@ -95,25 +88,25 @@ const Hero = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
         >
           <motion.button
-            whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(6, 182, 212, 0.5)' }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03, boxShadow: '0 0 28px rgba(56, 189, 248, 0.35)' }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => {
               const projectsSection = document.querySelector('#projects');
               if (projectsSection) {
                 projectsSection.scrollIntoView({ behavior: 'smooth' });
               }
             }}
-            className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-lg hover:shadow-cyan-500/50"
+            className="px-8 py-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white rounded-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-lg shadow-sky-500/20"
           >
             View My Work
-            <ArrowRight size={20} />
+            <ArrowRight size={18} />
           </motion.button>
 
           <motion.button
-            whileHover={{ scale: 1.05, backgroundColor: 'rgba(6, 182, 212, 0.1)' }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => setShowCvModal(true)}
-            className="px-8 py-4 border-2 border-cyan-500 text-cyan-400 rounded-lg font-semibold transition-all duration-300 cursor-pointer"
+            className="px-8 py-3.5 bg-[#0D1322] border border-slate-700 hover:border-sky-500/60 text-slate-200 hover:text-sky-400 rounded-lg font-semibold transition-all duration-300 cursor-pointer"
           >
             View CV
           </motion.button>
@@ -122,11 +115,13 @@ const Hero = () => {
         {/* Social Links */}
         <motion.div
           variants={itemVariants}
-          className="flex justify-center gap-6 mb-12"
+          className="flex justify-center gap-4 mb-12"
         >
           {[
             { icon: Github, label: 'GitHub', href: 'https://github.com/rehankhan1211', target: '_blank' },
-            { icon: Linkedin, label: 'LinkedIn', href: 'http://www.linkedin.com/in/rehan-khan-45b54421b', target: '_blank' },
+            { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/rehan-khan-45b54421b', target: '_blank' },
+            { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/imrehan02?jplx=MXN1d3Bjbmc0d2Ji&utm_source=qr', target: '_blank' },
+            { icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/share/1L3oAESWb3/?mibextid=wwXIfr', target: '_blank' },
             { icon: Mail, label: 'Email', href: 'mailto:rehankhan121102@gmail.com', target: '_self' },
           ].map((social) => (
             <motion.a
@@ -134,12 +129,13 @@ const Hero = () => {
               href={social.href}
               target={social.target}
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.2, y: -5 }}
+              whileHover={{ scale: 1.15, y: -3 }}
               whileTap={{ scale: 0.95 }}
-              className="p-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-cyan-400 transition-colors glow-effect cursor-pointer"
+              className="p-3 bg-[#0D1322] border border-slate-800 hover:border-sky-500/50 rounded-lg text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
               title={social.label}
+              aria-label={social.label}
             >
-              <social.icon size={24} />
+              <social.icon size={20} />
             </motion.a>
           ))}
         </motion.div>
@@ -148,11 +144,12 @@ const Hero = () => {
         <motion.div
           variants={floatingVariants}
           animate="animate"
-          className="mt-16"
+          className="mt-12"
         >
-          <div className="inline-block p-4 bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-lg">
-            <p className="text-sm text-slate-400">
-              💡 <span className="text-cyan-400 font-semibold">1.5+ Years</span> of Flutter Development Experience
+          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-[#0D1322]/90 backdrop-blur-md border border-slate-800 rounded-lg">
+            <Sparkles size={16} className="text-sky-400" />
+            <p className="text-sm text-slate-300">
+              <span className="text-sky-400 font-semibold">2 Years</span> of Flutter Development Experience
             </p>
           </div>
         </motion.div>
@@ -164,11 +161,11 @@ const Hero = () => {
         transition={{ duration: 2, repeat: Infinity }}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
       >
-        <div className="w-6 h-10 border-2 border-cyan-500 rounded-full flex justify-center">
+        <div className="w-6 h-10 border-2 border-slate-700 rounded-full flex justify-center">
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="w-1 h-2 bg-cyan-500 rounded-full mt-2"
+            className="w-1 h-2 bg-sky-400 rounded-full mt-2"
           />
         </div>
       </motion.div>
@@ -188,22 +185,22 @@ const Hero = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-slate-900 border border-slate-700/50 rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl overflow-hidden relative"
+              className="bg-[#0D1322] border border-slate-800 rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl overflow-hidden relative"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-end p-4 md:p-6 border-b border-slate-700/50 bg-slate-800/50">
+              <div className="flex items-center justify-end p-4 md:p-6 border-b border-slate-800 bg-[#090E1A]">
                 <div className="flex items-center gap-4">
                   <a
                     href="/cv.pdf"
                     download="Rehan_Khan_CV.pdf"
-                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-lg font-semibold transition-all shadow-lg hover:shadow-cyan-500/50 text-sm"
+                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white rounded-lg font-semibold transition-all shadow-lg shadow-sky-500/20 text-sm"
                   >
                     <Download size={18} />
                     <span className="hidden sm:inline">Download CV</span>
                   </a>
                   <button
                     onClick={() => setShowCvModal(false)}
-                    className="p-2 hover:bg-slate-700 rounded-xl transition-all"
+                    className="p-2 hover:bg-slate-800 rounded-xl transition-all"
                   >
                     <X size={24} className="text-slate-400" />
                   </button>
@@ -211,8 +208,8 @@ const Hero = () => {
               </div>
 
               {/* Modal Body */}
-              <div className="flex-1 bg-slate-900/50 p-2 md:p-4 h-full">
-                <div className="w-full h-full rounded-xl overflow-hidden border border-slate-700/50 bg-slate-800 relative">
+              <div className="flex-1 bg-[#070B14] p-2 md:p-4 h-full">
+                <div className="w-full h-full rounded-xl overflow-hidden border border-slate-800 bg-[#0D1322] relative">
                   <iframe
                     src={`${process.env.PUBLIC_URL || ''}/cv.pdf#toolbar=0&navpanes=0&scrollbar=0`}
                     className="w-full h-full border-none"

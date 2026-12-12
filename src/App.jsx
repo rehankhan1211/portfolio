@@ -29,14 +29,16 @@ function App() {
   }, [isDarkMode]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+    <div className="min-h-screen bg-[#070B14] bg-grid-pattern text-slate-100 relative">
+      {/* Subtle Top Radial Ambient Light */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(56,189,248,0.12),transparent)]" />
       {/* Scroll Progress Indicator */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 origin-left z-[60]"
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 to-blue-600 origin-left z-[60]"
         style={{ scaleX }}
       />
       <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <Projects />
         <Skills />

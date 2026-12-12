@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Instagram, Facebook } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 const Contact = () => {
@@ -84,7 +84,7 @@ const Contact = () => {
     {
       icon: MapPin,
       label: 'Location',
-      value: 'India',
+      value: 'Pune, India',
       href: '#',
     },
   ];
@@ -112,7 +112,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-800 to-slate-900"
+      className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -123,8 +123,8 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">Let's Connect</span>
+          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white tracking-tight">
+            Let's <span className="text-sky-400">Connect</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
             Have a project in mind or want to collaborate? I'd love to hear from you!
@@ -138,11 +138,11 @@ const Contact = () => {
             variants={containerVariants}
             initial="hidden"
             animate={inView ? 'visible' : 'hidden'}
-            className="space-y-8"
+            className="space-y-6"
           >
             <motion.h3
               variants={itemVariants}
-              className="text-2xl font-bold mb-8"
+              className="text-2xl font-bold mb-6 text-white"
             >
               Get in Touch
             </motion.h3>
@@ -157,17 +157,17 @@ const Contact = () => {
                   key={index}
                   href={isLocation ? undefined : info.href}
                   variants={itemVariants}
-                  whileHover={{ x: isLocation ? 0 : 10 }}
-                  className={`flex items-start gap-4 p-6 bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl hover:border-cyan-500/50 transition-all duration-300 group ${
+                  whileHover={{ x: isLocation ? 0 : 8 }}
+                  className={`flex items-start gap-4 p-5 bg-[#0D1322]/80 backdrop-blur-md border border-slate-800/80 rounded-xl hover:border-sky-500/40 transition-all duration-300 group ${
                     isLocation ? 'cursor-default' : ''
                   }`}
                 >
-                  <div className="p-3 bg-cyan-500/20 rounded-lg group-hover:bg-cyan-500/30 transition-colors">
-                    <info.icon size={24} className="text-cyan-400" />
+                  <div className="p-3 bg-sky-500/10 border border-sky-500/20 rounded-lg group-hover:bg-sky-500/20 transition-colors">
+                    <info.icon size={22} className="text-sky-400" />
                   </div>
                   <div>
-                    <p className="text-slate-400 text-sm font-semibold">{info.label}</p>
-                    <p className="text-lg font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                    <p className="text-slate-400 text-sm font-medium">{info.label}</p>
+                    <p className="text-lg font-semibold text-white group-hover:text-sky-400 transition-colors">
                       {info.value}
                     </p>
                   </div>
@@ -176,24 +176,27 @@ const Contact = () => {
             })}
 
             {/* Social Links */}
-            <motion.div variants={itemVariants} className="pt-8 border-t border-slate-700/50">
-              <p className="text-slate-400 text-sm font-semibold mb-4">Follow Me</p>
-              <div className="flex gap-4">
+            <motion.div variants={itemVariants} className="pt-6 border-t border-slate-800/80">
+              <p className="text-slate-400 text-sm font-medium mb-4">Follow Me</p>
+              <div className="flex gap-3">
                 {[
-                  { name: 'GitHub', emoji: '🐙', link: 'https://github.com/rehankhan1211' },
-                  { name: 'LinkedIn', emoji: '💼', link: 'http://www.linkedin.com/in/rehan-khan-45b54421b' },
+                  { name: 'GitHub', icon: Github, link: 'https://github.com/rehankhan1211' },
+                  { name: 'LinkedIn', icon: Linkedin, link: 'https://www.linkedin.com/in/rehan-khan-45b54421b' },
+                  { name: 'Instagram', icon: Instagram, link: 'https://www.instagram.com/imrehan02?jplx=MXN1d3Bjbmc0d2Ji&utm_source=qr' },
+                  { name: 'Facebook', icon: Facebook, link: 'https://www.facebook.com/share/1L3oAESWb3/?mibextid=wwXIfr' },
                 ].map((social) => (
                   <motion.a
                     key={social.name}
                     href={social.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.2, y: -5 }}
+                    whileHover={{ scale: 1.15, y: -3 }}
                     whileTap={{ scale: 0.95 }}
-                    className="p-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-cyan-400 transition-colors glow-effect"
+                    className="p-3 bg-[#0D1322] border border-slate-800 hover:border-sky-500/50 rounded-lg text-slate-400 hover:text-sky-400 transition-colors"
                     title={social.name}
+                    aria-label={social.name}
                   >
-                    <span className="text-xl">{social.emoji}</span>
+                    <social.icon size={20} />
                   </motion.a>
                 ))}
               </div>
@@ -206,7 +209,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-8 hover:border-cyan-500/50 transition-all duration-300"
+            className="bg-[#0D1322]/80 backdrop-blur-md border border-slate-800/80 rounded-xl p-8 hover:border-sky-500/40 transition-all duration-300"
           >
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name Field */}
@@ -215,7 +218,7 @@ const Contact = () => {
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 0.3 }}
               >
-                <label className="block text-sm font-semibold text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-slate-300 mb-2">
                   Your Name
                 </label>
                 <input
@@ -224,7 +227,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full px-4 py-3 bg-[#070B14] border border-slate-800 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
                   placeholder="John Doe"
                 />
               </motion.div>
@@ -235,7 +238,7 @@ const Contact = () => {
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 0.4 }}
               >
-                <label className="block text-sm font-semibold text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-slate-300 mb-2">
                   Your Email
                 </label>
                 <input
@@ -244,7 +247,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full px-4 py-3 bg-[#070B14] border border-slate-800 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
                   placeholder="john@example.com"
                 />
               </motion.div>
@@ -255,7 +258,7 @@ const Contact = () => {
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 0.5 }}
               >
-                <label className="block text-sm font-semibold text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-slate-300 mb-2">
                   Subject
                 </label>
                 <input
@@ -264,7 +267,7 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full px-4 py-3 bg-[#070B14] border border-slate-800 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
                   placeholder="Project Inquiry"
                 />
               </motion.div>
@@ -275,7 +278,7 @@ const Contact = () => {
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 0.6 }}
               >
-                <label className="block text-sm font-semibold text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-slate-300 mb-2">
                   Message
                 </label>
                 <textarea
@@ -284,7 +287,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows="5"
-                  className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-[#070B14] border border-slate-800 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-none"
                   placeholder="Tell me about your project..."
                 />
               </motion.div>
@@ -296,9 +299,9 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.4, delay: 0.7 }}
-                whileHover={{ scale: isLoading ? 1 : 1.05 }}
-                whileTap={{ scale: isLoading ? 1 : 0.95 }}
-                className="w-full px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                whileHover={{ scale: isLoading ? 1 : 1.02 }}
+                whileTap={{ scale: isLoading ? 1 : 0.98 }}
+                className="w-full px-6 py-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white rounded-lg font-semibold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Send size={20} />
                 {isLoading ? 'Sending...' : isSubmitted ? 'Message Sent! ✓' : 'Send Message'}

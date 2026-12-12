@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Github, X, ChevronLeft, ChevronRight, Film, Gamepad2, Building2, CheckSquare, FileText, Camera, BookOpen } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
 
 const Projects = () => {
@@ -43,7 +43,8 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      title: '🎬 MovieMate',
+      title: 'MovieMate',
+      icon: Film,
       description:
         'MovieMate is a Flutter-based movie browsing and discovery application designed with a modern black-and-gold theme. It provides users with trending movies, detailed information, cast lists, and ratings, offering a smooth and visually engaging browsing experience.',
       technologies: ['Flutter', 'Dart', 'BLoC', 'HTTP', 'JSON'],
@@ -51,11 +52,12 @@ const Projects = () => {
       images: ['mm1.jpg', 'mm2.jpg', 'mm3.jpg', 'mm4.jpg', 'mm5.jpg', 'mm6.jpg', 'mm7.jpg', 'mm8.jpg', 'mm9.jpg', 'mm10.jpg'],
       github: 'https://github.com/rehankhan1211/moviemate',
       live: '#',
-      color: 'from-cyan-500 to-blue-600',
+      color: 'from-sky-500 to-blue-600',
     },
     {
       id: 2,
-      title: '🐍 Snaky',
+      title: 'Snaky',
+      icon: Gamepad2,
       description:
         'Snaky is a cross-platform Snake game built with Flutter and Dart, offering modern gameplay enhancements such as difficulty levels, multiple game modes, theme support, swipe controls, and persistent high-score tracking.',
       technologies: ['Flutter', 'Dart', 'Provider', 'SharedPreferences', 'Material Design'],
@@ -63,11 +65,12 @@ const Projects = () => {
       images: ['sg1.jpg', 'sg2.jpg', 'sg3.jpg', 'sg4.jpg', 'sg5.jpg', 'sg6.jpg'],
       github: 'https://github.com/rehankhan1211/snake_game',
       live: '#',
-      color: 'from-purple-500 to-pink-600',
+      color: 'from-sky-500 to-indigo-600',
     },
     {
       id: 3,
-      title: '🏨 TripNest',
+      title: 'TripNest',
+      icon: Building2,
       description:
         'TripNest is a modern Flutter-based hotel discovery app offering fast hotel search, Google authentication, multi-currency support, and detailed hotel information. Built with MVVM architecture for clean code and scalability.',
       technologies: ['Flutter', 'Dart', 'Provider', 'Google Sign-In', 'HTTP'],
@@ -75,11 +78,12 @@ const Projects = () => {
       images: ['tn1.jpg', 'tn2.jpg', 'tn3.jpg', 'tn4.jpg', 'tn5.jpg', 'tn6.jpg', 'tn7.jpg'],
       github: 'https://github.com/rehankhan1211/tripnest_hotel_app',
       live: '#',
-      color: 'from-green-500 to-emerald-600',
+      color: 'from-sky-500 to-cyan-600',
     },
     {
       id: 4,
-      title: '📋 Taskopia – Real-Time Event Tracking and Control',
+      title: 'Taskopia – Real-Time Event Tracking and Control',
+      icon: CheckSquare,
       description:
         'Taskopia is a real-time event tracking and task management application built as a final year engineering project. It features an offline-first, modular clean architecture with real-time synchronization, enabling users to organize, monitor, and manage daily events reliably even under concurrent updates.',
       technologies: ['Flutter', 'Dart', 'SQLite', 'Riverpod', 'REST APIs', 'JSON'],
@@ -110,9 +114,9 @@ const Projects = () => {
       },
       github: 'https://github.com/rehankhan1211/Taskopia-To-Do-List-',
       live: '#',
-      color: 'from-orange-500 to-red-600',
+      color: 'from-sky-500 to-blue-700',
       note: 'Final Year Engineering Project — Sinhgad Academy of Engineering, Pune (May 2023 – March 2024)',
-      badge: '📄 Published as a peer-reviewed research paper (Impact Factor: 7.97, April 2024)'
+      badge: 'Published as a peer-reviewed research paper (Impact Factor: 7.97, April 2024)'
     }
   ];
 
@@ -139,7 +143,7 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 to-slate-800"
+      className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -150,8 +154,8 @@ const Projects = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">Featured Projects</span>
+          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white tracking-tight">
+            Featured <span className="text-sky-400">Projects</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
             Showcasing my best work and technical expertise in Flutter development
@@ -164,38 +168,44 @@ const Projects = () => {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           {projects.map((project) => (
             <motion.div
               key={project.id}
               variants={itemVariants}
-              whileHover={{ y: -10, scale: 1.02, transition: { duration: 0.3 } }}
-              className="group relative bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl overflow-hidden hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)] transition-all duration-300"
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+              className="group relative bg-[#0D1322]/80 backdrop-blur-md border border-slate-800/80 rounded-xl overflow-hidden hover:border-sky-500/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.08)] transition-all duration-300"
             >
-              {/* Gradient Background */}
+              {/* Subtle Hover Tint */}
               <div
-                className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
+                className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-[0.04] transition-opacity duration-300`}
               />
 
               {/* Content */}
               <div className="relative p-6 h-full flex flex-col">
                 {/* Title */}
-                <h3 className="text-xl font-bold mb-2 group-hover:text-cyan-400 transition-colors">
-                  {project.title}
-                </h3>
+                <div className="flex items-start gap-3 mb-3">
+                  <div className="p-2.5 bg-sky-500/10 border border-sky-500/20 rounded-lg text-sky-400 shrink-0">
+                    <project.icon size={20} />
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-sky-400 transition-colors pt-1">
+                    {project.title}
+                  </h3>
+                </div>
 
                 {/* Badge */}
                 {project.badge && (
                   <div className="mb-3">
-                    <span className="inline-block px-3 py-1 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/50 rounded-md text-yellow-300 text-xs font-semibold shadow-[0_0_10px_rgba(234,179,8,0.15)]">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-md text-amber-300 text-xs font-medium">
+                      <FileText size={14} className="shrink-0" />
                       {project.badge}
                     </span>
                   </div>
                 )}
 
                 {/* Description */}
-                <p className="text-slate-400 text-sm mb-4 flex-grow">
+                <p className="text-slate-400 text-sm mb-4 flex-grow leading-relaxed">
                   {project.description}
                 </p>
                 {project.note && (
@@ -210,7 +220,7 @@ const Projects = () => {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-slate-700/50 text-cyan-400 text-xs rounded-full border border-cyan-500/30"
+                        className="px-3 py-1 bg-[#070B14] text-slate-300 text-xs rounded-full border border-slate-800"
                       >
                         {tech}
                       </span>
@@ -220,11 +230,11 @@ const Projects = () => {
 
                 {/* Features */}
                 <div className="mb-6">
-                  <p className="text-xs text-slate-500 font-semibold mb-2">KEY FEATURES</p>
-                  <ul className="text-xs text-slate-400 space-y-1">
+                  <p className="text-xs text-slate-500 font-semibold mb-2 tracking-wider">KEY FEATURES</p>
+                  <ul className="text-xs text-slate-400 space-y-1.5">
                     {project.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
-                        <span className="w-1 h-1 bg-cyan-500 rounded-full" />
+                        <span className="w-1.5 h-1.5 bg-sky-400 rounded-full shrink-0" />
                         {feature}
                       </li>
                     ))}
@@ -232,7 +242,7 @@ const Projects = () => {
                 </div>
 
                 {/* Links */}
-                <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-700/50">
+                <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-800/80">
                   {(project.images?.length > 0 || project.pdfScreenshots) && (
                     <motion.button
                       onClick={() => {
@@ -247,18 +257,21 @@ const Projects = () => {
                           setCurrentImageIndex(0);
                         }
                       }}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg text-sm font-semibold transition-colors border border-cyan-500/50 min-w-[140px]"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 rounded-lg text-sm font-semibold transition-colors border border-sky-500/30 min-w-[140px]"
                     >
-                      📸 Screenshots
+                      <Camera size={16} />
+                      Screenshots
                     </motion.button>
                   )}
                   <motion.a
                     href={project.github}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-700/50 hover:bg-slate-600 rounded-lg text-sm font-semibold transition-colors min-w-[120px]"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-[#070B14] hover:bg-slate-800 text-slate-200 border border-slate-800 rounded-lg text-sm font-semibold transition-colors min-w-[120px]"
                   >
                     <Github size={16} />
                     Code
@@ -274,18 +287,16 @@ const Projects = () => {
                         setActivePdfTab('Survey Paper');
                         setActivePdfFile(project.publications.survey.files[0]);
                       }}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-purple-500/20 hover:bg-purple-500/30 text-purple-400 rounded-lg text-sm font-semibold transition-colors border border-purple-500/50 min-w-[140px]"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 rounded-lg text-sm font-semibold transition-colors border border-sky-500/30 min-w-[140px]"
                     >
-                      📚 Publications
+                      <BookOpen size={16} />
+                      Publications
                     </motion.button>
                   )}
                 </div>
               </div>
-
-              {/* Hover Glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/10 group-hover:to-purple-500/10 pointer-events-none transition-all duration-300" />
             </motion.div>
           ))}
         </motion.div>
@@ -301,9 +312,9 @@ const Projects = () => {
             href="https://github.com/rehankhan1211?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg font-semibold hover:shadow-lg transition-all"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-block px-8 py-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white rounded-lg font-semibold shadow-lg shadow-sky-500/20 transition-all"
           >
             View All Projects
           </motion.a>
@@ -318,23 +329,23 @@ const Projects = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-slate-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
+              className="bg-[#0D1322] border border-slate-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between p-6 border-b border-slate-700/50">
-                <h3 className="text-2xl font-bold text-cyan-400">{selectedProject.title}</h3>
+              <div className="flex items-center justify-between p-6 border-b border-slate-800">
+                <h3 className="text-2xl font-bold text-sky-400">{selectedProject.title}</h3>
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setSelectedProject(null)}
-                  className="p-2 hover:bg-slate-700 rounded-lg transition-colors"
+                  className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
                 >
                   <X size={24} className="text-slate-400" />
                 </motion.button>
@@ -343,7 +354,7 @@ const Projects = () => {
               {/* Modal Body */}
               <div className="flex-1 overflow-auto p-6">
                 {/* Image Display */}
-                <div className="mb-6 relative h-96 bg-slate-700/50 rounded-lg overflow-hidden flex items-center justify-center">
+                <div className="mb-6 relative h-96 bg-[#070B14] border border-slate-800 rounded-lg overflow-hidden flex items-center justify-center">
                   <motion.img
                     key={currentImageIndex}
                     initial={{ opacity: 0 }}
@@ -362,17 +373,17 @@ const Projects = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={handlePrevImage}
-                        className="absolute left-4 p-2 bg-cyan-500/20 hover:bg-cyan-500/40 rounded-lg transition-colors"
+                        className="absolute left-4 p-2 bg-sky-500/20 hover:bg-sky-500/35 rounded-lg transition-colors"
                       >
-                        <ChevronLeft size={24} className="text-cyan-400" />
+                        <ChevronLeft size={24} className="text-sky-400" />
                       </motion.button>
                       <motion.button
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={handleNextImage}
-                        className="absolute right-4 p-2 bg-cyan-500/20 hover:bg-cyan-500/40 rounded-lg transition-colors"
+                        className="absolute right-4 p-2 bg-sky-500/20 hover:bg-sky-500/35 rounded-lg transition-colors"
                       >
-                        <ChevronRight size={24} className="text-cyan-400" />
+                        <ChevronRight size={24} className="text-sky-400" />
                       </motion.button>
                     </>
                   )}
@@ -400,8 +411,8 @@ const Projects = () => {
                         whileHover={{ scale: 1.05 }}
                         className={`relative h-20 rounded-lg overflow-hidden border-2 transition-all ${
                           idx === currentImageIndex
-                            ? 'border-cyan-400'
-                            : 'border-slate-600 hover:border-slate-500'
+                            ? 'border-sky-400'
+                            : 'border-slate-700 hover:border-slate-600'
                         }`}
                       >
                         <img
@@ -437,21 +448,21 @@ const Projects = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className={`bg-slate-900 border border-slate-700/50 rounded-2xl w-full ${
+              className={`bg-[#0D1322] border border-slate-800 rounded-2xl w-full ${
                 pdfModalData.title === 'App Screenshots' ? 'max-w-md mx-auto' : 'max-w-6xl mx-auto'
               } h-[85vh] flex flex-col shadow-2xl overflow-hidden`}
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between p-4 md:p-6 border-b border-slate-700/50 bg-slate-800/50">
+              <div className="flex items-center justify-between p-4 md:p-6 border-b border-slate-800 bg-[#090E1A]">
                 <div>
-                  <h3 className="text-xl md:text-2xl font-bold text-cyan-400">{pdfModalData.title}</h3>
+                  <h3 className="text-xl md:text-2xl font-bold text-sky-400">{pdfModalData.title}</h3>
                   <p className="text-slate-400 text-sm mt-1">{pdfModalData.projectTitle}</p>
                 </div>
                 <motion.button
                   whileHover={{ scale: 1.1, rotate: 90 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setPdfModalData(null)}
-                  className="p-2 hover:bg-slate-700 rounded-xl transition-all"
+                  className="p-2 hover:bg-slate-800 rounded-xl transition-all"
                 >
                   <X size={24} className="text-slate-400" />
                 </motion.button>
@@ -461,7 +472,7 @@ const Projects = () => {
               <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
                 {/* Sidebar / Topbar for Publications */}
                 {pdfModalData.tabs && (
-                  <div className="w-full md:w-64 bg-slate-800/30 border-b md:border-b-0 md:border-r border-slate-700/50 flex flex-col p-4 overflow-y-auto shrink-0">
+                  <div className="w-full md:w-64 bg-[#090E1A]/60 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col p-4 overflow-y-auto shrink-0">
                     {pdfModalData.tabs.map((tab, idx) => (
                       <div key={idx} className="mb-6">
                         <button
@@ -471,8 +482,8 @@ const Projects = () => {
                           }}
                           className={`w-full text-left font-bold px-4 py-2 rounded-lg transition-colors mb-2 ${
                             activePdfTab === tab.title 
-                              ? 'bg-cyan-500/20 text-cyan-400' 
-                              : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
+                              ? 'bg-sky-500/15 text-sky-400' 
+                              : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
                           }`}
                         >
                           {tab.title}
@@ -493,8 +504,8 @@ const Projects = () => {
                                   onClick={() => setActivePdfFile(file)}
                                   className={`w-full text-left text-xs px-3 py-2 rounded-md transition-all ${
                                     activePdfFile === file
-                                      ? 'bg-purple-500/20 text-purple-300 font-semibold'
-                                      : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-300'
+                                      ? 'bg-sky-500/15 text-sky-300 font-semibold'
+                                      : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-300'
                                   }`}
                                 >
                                   {file.replace('.pdf', '')}
@@ -509,8 +520,8 @@ const Projects = () => {
                 )}
 
                 {/* PDF Viewer */}
-                <div className="flex-1 bg-slate-900/50 p-2 md:p-4">
-                  <div className="w-full h-full rounded-xl overflow-hidden border border-slate-700/50 bg-slate-800 relative">
+                <div className="flex-1 bg-[#070B14] p-2 md:p-4">
+                  <div className="w-full h-full rounded-xl overflow-hidden border border-slate-800 bg-[#0D1322] relative">
                     <iframe
                       src={getPdfUrl(pdfModalData.pdf || activePdfFile)}
                       className="w-full h-full border-none"

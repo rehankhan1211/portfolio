@@ -1,6 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import {
+  Rocket,
+  Briefcase,
+  Coffee,
+  GraduationCap,
+  School,
+  BookOpen,
+  Smartphone,
+  Award,
+} from 'lucide-react';
 
 const Experience = () => {
   const { ref, inView } = useInView({
@@ -18,8 +28,8 @@ const Experience = () => {
         'Working as a full-time Associate Software Engineer building production-ready enterprise mobile applications with offline-first architecture.',
       projects: [
         {
-          name: 'GKEL Digital Logbook',
-          description: 'A GKEL tablet application developed for GMR Group Kamalanga, featuring secure login, role-based access control, offline-first architecture, and data synchronization.',
+          name: 'Field Inspection Tablet Application',
+          description: 'A field inspection tablet application featuring secure login, role-based access control, offline-first architecture, and data synchronization.',
           technologies: ['Flutter', 'Dart', 'BLoC', 'Hive', 'SQLite', 'SharedPreferences'],
           achievements: [
             'Secure Login & Role-Based Access',
@@ -30,19 +40,43 @@ const Experience = () => {
           ],
         },
         {
-          name: 'Olam Agri WMS Mobile Application',
-          description: 'A warehouse management mobile application built for Olam Agri, integrating real-time backend services and scanning capabilities.',
-          technologies: ['Flutter', 'Dart', 'FastAPI', 'flutter_secure_storage', 'Lottie'],
+          name: 'Warehouse Management Mobile Application',
+          description: 'A warehouse management mobile application integrating real-time backend services and scanning capabilities.',
+          technologies: ['Flutter', 'Dart', 'FastAPI', 'flutter_secure_storage', 'Microsoft Intune MAM', 'Lottie'],
           achievements: [
             'Warehouse Management Workflows',
             'QR Code & Barcode Scanning',
             'Figma-Accurate UI with Lottie Animations',
-            'Secure Local Storage',
+            'Secure Local Storage & Microsoft Intune MAM App Wrapping for Enterprise Security',
             'Collaborated with backend team on FastAPI integration',
           ],
         },
+        {
+          name: 'Offline Face-Recognition Attendance Management System',
+          description: 'An offline-first mobile attendance application performing on-device face detection and recognition without requiring a backend server.',
+          technologies: ['Flutter', 'Dart', 'BLoC', 'MVVM', 'Google ML Kit', 'ONNX Runtime', 'SQLite', 'SharedPreferences'],
+          achievements: [
+            '100% Offline On-Device Face Detection & Recognition Pipeline',
+            'Smart Camera Alignment with Live Preview, Flip/Flashlight & Rescan Flow',
+            'Duplicate Face Prevention & One-Attendance-Per-Day Validation',
+            'Local Employee Enrollment & Timestamped Attendance Logs in SQLite',
+            'Role-Based Admin Dashboard with Local Authentication',
+          ],
+        },
+        {
+          name: 'Fruit Bunch Counting Mobile Application',
+          description: 'An offline mobile computer-vision application for real-time agricultural fruit bunch detection and automated counting in low-connectivity field environments.',
+          technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Computer Vision', 'Camera', 'SharedPreferences'],
+          achievements: [
+            '100% Offline On-Device Object Detection & Automated Counting',
+            'Live Camera Capture & Gallery Image Import Support',
+            'Interactive Confidence & Overlap Threshold Sliders with Re-Detection',
+            'Annotated Bounding Box Visuals with Total Count Overlays',
+            'Persistent Local Session Management for Remote Field Operations',
+          ],
+        },
       ],
-      icon: '🚀',
+      icon: Rocket,
     },
     {
       period: 'Nov 2024 - April 2025',
@@ -53,9 +87,9 @@ const Experience = () => {
         'Worked as the primary Flutter developer on select modules, coordinating with backend developers, QA engineers, and project managers. Developed and deployed multiple Flutter applications with focus on social features, payment integration, and location services.',
       projects: [
         {
-          name: 'TSHA Connect',
+          name: 'Social Interaction Application for Hotel Users',
           link: 'https://apps.apple.com/in/app/tsha-connect/id6738424073',
-          description: 'A mobile application developed for the Telangana State Hotel Association (TSHA) exclusively for its members and office bearers.',
+          description: 'A mobile application developed for hotel association members and office bearers featuring social feeds, media playback, and membership management.',
           technologies: ['Flutter', 'Dart', 'GetX'],
           achievements: [
             'Built and deployed social interaction features (posts, likes, comments, shares)',
@@ -66,7 +100,7 @@ const Experience = () => {
           ],
         },
         {
-          name: 'LeadZilla',
+          name: 'Sales CRM Application for Salespersons',
           link: 'https://apps.apple.com/in/app/leadzilla/id6744964153',
           description: 'A Sales CRM mobile application for seamless lead tracking and management.',
           technologies: ['Flutter', 'Dart', 'Provider', 'Google Maps API'],
@@ -79,7 +113,7 @@ const Experience = () => {
           ],
         },
       ],
-      icon: '💼',
+      icon: Briefcase,
     },
     {
       period: 'Feb 2023 - April 2023',
@@ -89,7 +123,7 @@ const Experience = () => {
       description:
         'Gained hands-on experience developing and maintaining scalable Java applications, contributing to RESTful APIs, debugging, code reviews, and SQL-based database design within an Agile team environment.',
       projects: [],
-      icon: '☕',
+      icon: Coffee,
     },
   ];
 
@@ -116,7 +150,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 to-slate-800"
+      className="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60"
     >
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
@@ -127,8 +161,8 @@ const Experience = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">Experience & Journey</span>
+          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white tracking-tight">
+            Experience &amp; <span className="text-sky-400">Journey</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
             My professional journey and growth as a Flutter developer
@@ -143,112 +177,114 @@ const Experience = () => {
           animate={inView ? 'visible' : 'hidden'}
           className="space-y-8"
         >
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="relative"
-            >
-              {/* Timeline Line */}
-              {index < experiences.length - 1 && (
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={inView ? { height: 'calc(100% + 2rem)' } : { height: 0 }}
-                  transition={{ duration: 1, delay: 0.2 + index * 0.4 }}
-                  className="absolute left-8 top-16 w-1 bg-gradient-to-b from-cyan-500 to-purple-600 opacity-30 origin-top"
-                />
-              )}
-
-              {/* Timeline Dot */}
+          {experiences.map((exp, index) => {
+            const ExpIcon = exp.icon;
+            return (
               <motion.div
-                whileHover={{ scale: 1.2 }}
-                className="absolute left-0 top-0 w-16 h-16 bg-gradient-to-br from-cyan-500 to-purple-600 rounded-full flex items-center justify-center text-2xl shadow-lg"
+                key={index}
+                variants={itemVariants}
+                className="relative"
               >
-                {exp.icon}
-              </motion.div>
-
-              {/* Content */}
-              <motion.div
-                whileHover={{ scale: 1.02, x: 10 }}
-                className="ml-24 sm:ml-32 bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6 hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)] transition-all duration-300"
-              >
-                {/* Header */}
-                <div className="mb-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                    <h3 className="text-xl font-bold text-cyan-400">{exp.title}</h3>
-                    <span className="text-sm text-slate-400 font-semibold">{exp.period}</span>
-                  </div>
-                  <p className="text-slate-400 font-semibold">{exp.company}</p>
-                  {exp.location && <p className="text-slate-500 text-sm">{exp.location}</p>}
-                </div>
-
-                {/* Description */}
-                <p className="text-slate-400 mb-4">{exp.description}</p>
-
-                {/* Projects */}
-                {exp.projects && exp.projects.length > 0 && (
-                  <div className="space-y-4">
-                    {exp.projects.map((project, projIdx) => (
-                      <div key={projIdx} className="bg-slate-700/30 rounded-lg p-4 border border-slate-600/50">
-                        {/* Project Name */}
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-semibold text-cyan-300">{project.name}</h4>
-                          {project.link && (
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-cyan-400 hover:text-cyan-300 text-xs font-semibold"
-                            >
-                              View App →
-                            </a>
-                          )}
-                        </div>
-
-                        {/* Project Description */}
-                        <p className="text-slate-400 text-sm mb-3">{project.description}</p>
-
-                        {/* Technologies */}
-                        {project.technologies && (
-                          <div className="flex flex-wrap gap-2 mb-3">
-                            {project.technologies.map((tech, techIdx) => (
-                              <span
-                                key={techIdx}
-                                className="px-2 py-1 bg-slate-600/50 text-cyan-300 text-xs rounded border border-cyan-500/30"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-
-                        {/* Achievements */}
-                        {project.achievements && (
-                          <div className="space-y-1">
-                            {project.achievements.map((achievement, achIdx) => (
-                              <motion.div
-                                key={achIdx}
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                                transition={{ duration: 0.4, delay: 0.2 + achIdx * 0.05 }}
-                                className="flex items-start gap-2"
-                              >
-                                <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0 mt-1.5" />
-                                <span className="text-slate-300 text-xs">{achievement}</span>
-                              </motion.div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                {/* Timeline Line */}
+                {index < experiences.length - 1 && (
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={inView ? { height: 'calc(100% + 2rem)' } : { height: 0 }}
+                    transition={{ duration: 1, delay: 0.2 + index * 0.4 }}
+                    className="absolute left-7 top-14 w-0.5 bg-gradient-to-b from-sky-500/60 to-slate-800 origin-top"
+                  />
                 )}
 
-                {/* Hover Glow */}
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500/0 to-purple-500/0 hover:from-cyan-500/10 hover:to-purple-500/10 pointer-events-none transition-all duration-300" />
+                {/* Timeline Dot */}
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  className="absolute left-0 top-0 w-14 h-14 bg-[#0D1322] border-2 border-sky-500/60 rounded-full flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/10"
+                >
+                  <ExpIcon size={22} />
+                </motion.div>
+
+                {/* Content */}
+                <motion.div
+                  whileHover={{ x: 6 }}
+                  className="ml-20 sm:ml-24 bg-[#0D1322]/80 backdrop-blur-md border border-slate-800/80 rounded-xl p-6 hover:border-sky-500/40 transition-all duration-300"
+                >
+                  {/* Header */}
+                  <div className="mb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-1">
+                      <h3 className="text-xl font-bold text-white">{exp.title}</h3>
+                      <span className="text-xs px-3 py-1 bg-sky-500/10 border border-sky-500/20 rounded-full text-sky-400 font-semibold w-fit">
+                        {exp.period}
+                      </span>
+                    </div>
+                    <p className="text-sky-400 font-semibold">{exp.company}</p>
+                    {exp.location && <p className="text-slate-500 text-sm">{exp.location}</p>}
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-slate-400 mb-5 leading-relaxed">{exp.description}</p>
+
+                  {/* Projects */}
+                  {exp.projects && exp.projects.length > 0 && (
+                    <div className="space-y-4">
+                      {exp.projects.map((project, projIdx) => (
+                        <div key={projIdx} className="bg-[#070B14]/80 rounded-lg p-4 border border-slate-800/90">
+                          {/* Project Name */}
+                          <div className="flex items-center justify-between gap-3 mb-2">
+                            <h4 className="font-semibold text-white">{project.name}</h4>
+                            {project.link && (
+                              <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sky-400 hover:text-sky-300 text-xs font-semibold shrink-0"
+                              >
+                                View App →
+                              </a>
+                            )}
+                          </div>
+
+                          {/* Project Description */}
+                          <p className="text-slate-400 text-sm mb-3">{project.description}</p>
+
+                          {/* Technologies */}
+                          {project.technologies && (
+                            <div className="flex flex-wrap gap-2 mb-3">
+                              {project.technologies.map((tech, techIdx) => (
+                                <span
+                                  key={techIdx}
+                                  className="px-2.5 py-0.5 bg-[#0D1322] text-slate-300 text-xs rounded-full border border-slate-800"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Achievements */}
+                          {project.achievements && (
+                            <div className="space-y-1.5">
+                              {project.achievements.map((achievement, achIdx) => (
+                                <motion.div
+                                  key={achIdx}
+                                  initial={{ opacity: 0, x: -10 }}
+                                  animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                                  transition={{ duration: 0.4, delay: 0.2 + achIdx * 0.05 }}
+                                  className="flex items-start gap-2"
+                                >
+                                  <span className="w-1.5 h-1.5 bg-sky-400 rounded-full flex-shrink-0 mt-1.5" />
+                                  <span className="text-slate-300 text-xs">{achievement}</span>
+                                </motion.div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
               </motion.div>
-            </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
 
         {/* Education */}
@@ -257,43 +293,54 @@ const Experience = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 bg-gradient-to-r from-cyan-500/10 to-blue-600/10 border border-cyan-500/30 rounded-xl p-8"
+          className="mt-16 bg-[#0D1322]/80 border border-slate-800/80 rounded-xl p-8"
         >
-          <h3 className="text-2xl font-bold mb-6 text-cyan-400">Education</h3>
+          <h3 className="text-2xl font-bold mb-6 text-white">Education</h3>
           <div className="space-y-4">
             {[
               {
                 degree: 'Bachelor of Engineering — Computer Engineering',
                 institution: 'Sinhgad Academy of Engineering, Pune',
                 period: 'Jul 2020 – May 2024',
-                icon: '🎓'
+                icon: GraduationCap,
               },
               {
                 degree: 'Class XII',
                 institution: 'Dinanth Junior College, Nagpur',
                 period: 'Jun 2019 – Mar 2020',
-                icon: '🏫'
-              }
-            ].map((edu, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: -10 }}
-                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                transition={{ duration: 0.4, delay: 0.2 + idx * 0.1 }}
-                className="flex flex-col md:flex-row md:justify-between md:items-center p-4 bg-slate-800/30 rounded-lg border border-slate-700/50 hover:border-cyan-500/50 transition-all gap-4"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="text-2xl flex-shrink-0">{edu.icon}</span>
-                  <div>
-                    <h4 className="font-semibold text-slate-300 mb-1">{edu.degree}</h4>
-                    <p className="text-sm text-cyan-400">{edu.institution}</p>
+                icon: School,
+              },
+              {
+                degree: 'Class X',
+                institution: 'Jyotrigamaya English School, Pusad',
+                period: 'Mar 2017 – Apr 2018',
+                icon: BookOpen,
+              },
+            ].map((edu, idx) => {
+              const EduIcon = edu.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                  transition={{ duration: 0.4, delay: 0.2 + idx * 0.1 }}
+                  className="flex flex-col md:flex-row md:justify-between md:items-center p-4 bg-[#070B14]/80 rounded-lg border border-slate-800 hover:border-sky-500/40 transition-all gap-4"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-2.5 bg-sky-500/10 border border-sky-500/20 rounded-lg text-sky-400 flex-shrink-0">
+                      <EduIcon size={20} />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white mb-1">{edu.degree}</h4>
+                      <p className="text-sm text-sky-400">{edu.institution}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="text-slate-400 font-semibold md:text-right whitespace-nowrap text-sm">
-                  {edu.period}
-                </div>
-              </motion.div>
-            ))}
+                  <div className="text-slate-400 font-medium md:text-right whitespace-nowrap text-sm">
+                    {edu.period}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -303,36 +350,41 @@ const Experience = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 bg-gradient-to-r from-cyan-500/10 to-purple-600/10 border border-cyan-500/30 rounded-xl p-8"
+          className="mt-12 bg-[#0D1322]/80 border border-slate-800/80 rounded-xl p-8"
         >
-          <h3 className="text-2xl font-bold mb-6 text-cyan-400">Certifications</h3>
+          <h3 className="text-2xl font-bold mb-6 text-white">Certifications</h3>
           <div className="space-y-4">
             {[
               {
                 title: 'Mobile App Development with Flutter and Dart (iOS and Android)',
                 issuer: 'Udemy',
-                icon: '📱',
+                icon: Smartphone,
               },
               {
                 title: 'Introduction to Core Java and CPP',
                 issuer: 'Orange I-Tech Pvt. Ltd.',
-                icon: '☕',
+                icon: Award,
               },
-            ].map((cert, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: -10 }}
-                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                transition={{ duration: 0.4, delay: 0.2 + idx * 0.1 }}
-                className="flex items-start gap-4 p-4 bg-slate-800/30 rounded-lg border border-slate-700/50 hover:border-cyan-500/50 transition-all"
-              >
-                <span className="text-2xl flex-shrink-0">{cert.icon}</span>
-                <div className="flex-grow">
-                  <h4 className="font-semibold text-slate-300 mb-1">{cert.title}</h4>
-                  <p className="text-sm text-cyan-400">{cert.issuer}</p>
-                </div>
-              </motion.div>
-            ))}
+            ].map((cert, idx) => {
+              const CertIcon = cert.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                  transition={{ duration: 0.4, delay: 0.2 + idx * 0.1 }}
+                  className="flex items-start gap-4 p-4 bg-[#070B14]/80 rounded-lg border border-slate-800 hover:border-sky-500/40 transition-all"
+                >
+                  <div className="p-2.5 bg-sky-500/10 border border-sky-500/20 rounded-lg text-sky-400 flex-shrink-0">
+                    <CertIcon size={20} />
+                  </div>
+                  <div className="flex-grow">
+                    <h4 className="font-semibold text-white mb-1">{cert.title}</h4>
+                    <p className="text-sm text-sky-400">{cert.issuer}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </div>
